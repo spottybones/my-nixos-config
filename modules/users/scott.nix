@@ -44,6 +44,15 @@ let
     ];
   };
 
+  # incus admin user 'scott'
+  flake.modules.nixos."user-${myUserName}-incus-admin" = { ... }: {
+    users.users.${myUserName} = {
+      extraGroups = [
+        "incus-admin" # Enable incus-admin for user
+      ];
+    };
+  };
+
   # home manager for Scott
   flake.modules.homeManager.${myUserName} = { pkgs, lib, ... }: {
 

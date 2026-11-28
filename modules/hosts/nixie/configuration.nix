@@ -18,6 +18,8 @@ in
         nixos.myNixOS
         nixos.user-scott
         nixos.nixie-hardware
+        nixos.incus
+        nixos.user-scott-incus-admin
       ];
 
       # Define on which hard drive you want to install Grub.
@@ -29,6 +31,10 @@ in
 
       # set hostname
       networking.hostName = "nixie"; # Define your hostname.
+
+      # enable nftables; required by incus on NixOS
+      networking.nftables.enable = true;
+      networking.firewall.trustedInterfaces = [ "incusbr0" ];
 
       # Used for backwards compatibility, please read the changelog before changing.
       # $ darwin-rebuild changelog
