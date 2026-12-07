@@ -16,10 +16,10 @@
           end-of-file-fixer.enable = true;
           flake-checker = {
             enable = true;
-            args = [
-              "--condition"
-              "gitRef.contains(\"26.05\")"
-            ];
+            # args = [
+            #   "--condition"
+            #   "gitRef.contains(\"26.05\")"
+            # ];
           };
           nixfmt.enable = true;
           trim-trailing-whitespace.enable = true;
