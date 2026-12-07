@@ -61,7 +61,6 @@ let
 
       sessionVariables = {
         EDITOR = "nvim";
-        NVIM_APPNAME = "nvim-minimax";
 
         # jujutsu settings for Scott
         JJ_USER = "${myFullName}";
