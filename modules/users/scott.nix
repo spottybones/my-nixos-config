@@ -55,7 +55,7 @@ let
     home = {
       username = "${myUserName}";
       homeDirectory = lib.mkDefault (
-        if pkgs.stdenvNoCC.isDarwin then "/Users/${myUserName}" else "/home/${myUserName}"
+        if pkgs.stdenvNoCC.hostPlatform.isDarwin then "/Users/${myUserName}" else "/home/${myUserName}"
       );
       stateVersion = "24.11"; # Please read the comment before changing.
 
@@ -70,7 +70,7 @@ let
       # add ~/.local/bin to last of paths
       sessionPath = [
         (
-          if pkgs.stdenvNoCC.isDarwin then
+          if pkgs.stdenvNoCC.hostPlatform.isDarwin then
             "/Users/${myUserName}/.local/bin"
           else
             "/home/${myUserName}/.local/bin"
